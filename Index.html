@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hall of Fame &#8211; Vereinsmeister Tennis 2017&#8211;2026</title>
+<style>
+:root{
+  --clay:#c4552d; --clay-d:#9c3f1f; --clay-l:#f6e6dc;
+  --green:#14392b; --green-2:#1f5240; --line:#e7e1d8;
+  --bg:#fbf8f3; --card:#ffffff; --ink:#1d1d1b; --ink-2:#5d5a54; --ink-3:#8f8a82;
+  --gold:#c9a227; --silver:#9aa3ab; --bronze:#b07548;
+  --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.now{background:var(--bg);padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.now h2{font-size:clamp(26px,4vw,36px)}
+.now .eyebrow{color:var(--clay)}
+.champs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
+.ch{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:6px}
+.ch .top{display:flex;align-items:center;gap:12px}
+.ch .ico{width:64px;height:48px;flex:none;border-radius:10px;background:#f6f2ec;display:grid;place-items:center}
+.ch .ico svg{height:36px;width:auto}
+.ch .c{font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--green-2)}
+.ch .w{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.15}
+.ch .w span{display:block}
+.ch .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ch .bd{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--clay-l);color:var(--clay-d);font-weight:600}
+.ch .bd.gold{background:#f7eccb;color:#7a5f0c}
+.ch .ru{font-size:12.5px;color:var(--ink-3);margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+header.hero{background:var(--green);color:#fff;position:relative;overflow:hidden}
+header.hero::before{content:"";position:absolute;inset:0;
+  background:
+   linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.10) calc(50% - 1px),rgba(255,255,255,.10) calc(50% + 1px),transparent calc(50% + 1px)),
+   linear-gradient(0deg,transparent 30%,rgba(255,255,255,.08) 30%,rgba(255,255,255,.08) calc(30% + 2px),transparent calc(30% + 2px)),
+   linear-gradient(0deg,transparent 70%,rgba(255,255,255,.08) 70%,rgba(255,255,255,.08) calc(70% + 2px),transparent calc(70% + 2px));}
+.hero .wrap{position:relative;padding:44px 20px 36px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:#e9b79f;font-weight:600}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,6vw,58px);line-height:1.02;margin:8px 0 6px;letter-spacing:-.01em}
+.hero p{margin:0;color:#cfe0d7;max-width:560px}
+.period{display:inline-flex;margin-top:20px;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;gap:4px}
+.period button{border:0;background:none;color:#cfe0d7;font:inherit;font-size:13.5px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.period button[aria-pressed=true]{background:var(--clay);color:#fff}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.stat b{display:block;font-family:var(--serif);font-size:32px;line-height:1;color:#fff}
+.stat span{font-size:12px;color:#a9c4b7;text-transform:uppercase;letter-spacing:.08em}
+section{padding:42px 0 8px}
+h2{font-family:var(--serif);font-size:28px;margin:0 0 4px;font-weight:600}
+.sub{color:var(--ink-2);margin:0 0 20px}
+/* podium */
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px;align-items:end}
+.pod{background:var(--card);border:1px solid var(--line);border-radius:14px;text-align:center;padding:18px 12px 0;overflow:hidden}
+.pod .rank{width:44px;height:44px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-family:var(--serif);font-size:22px;font-weight:700;color:#fff}
+.pod .nm{font-family:var(--serif);font-size:21px;font-weight:600}
+.pod .meta{color:var(--ink-2);font-size:13px;margin:2px 0 12px}
+.pod .block{background:var(--clay);color:#fff;font-family:var(--serif);font-size:30px;font-weight:700;display:grid;place-items:center;margin:0 -12px}
+.pod .block small{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:-8px}
+.pod .block small{display:block;margin-top:2px}
+.pod.p1 .block{height:130px;background:var(--clay-d)} .pod.p2 .block{height:96px} .pod.p3 .block{height:84px;background:#d26c46}
+/* awards */
+.awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.aw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;position:relative;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.aw:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,57,43,.08)}
+.aw .ic{font-size:22px;line-height:1}
+.aw .t{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--clay);font-weight:700;margin-top:10px}
+.aw .n{font-family:var(--serif);font-size:20px;font-weight:600;margin:2px 0 4px}
+.aw .d{color:var(--ink-2);font-size:13.5px}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-size:13.5px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+/* leaderboard */
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:34px minmax(140px,1.3fr) 112px minmax(90px,1fr) 236px;gap:12px;align-items:center;padding:9px 16px;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row.head{cursor:default;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);background:#f6f2ec}
+.row:not(.head):hover{background:#fcfaf7}
+.rk{font-family:var(--serif);font-weight:700;color:var(--ink-3);text-align:right}
+.row .who{font-weight:600}
+.row .who small{display:block;font-weight:400;color:var(--ink-3);font-size:12px}
+.medals{display:flex;gap:8px;font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-2)}
+.medals i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px;vertical-align:-1px}
+.bar{height:10px;background:#f1ebe3;border-radius:5px;position:relative}
+.bar>div{height:100%;background:var(--clay);border-radius:5px}
+.bar+span{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ptcell{display:flex;align-items:center;gap:8px}.ptcell .bar{flex:1}
+.strip{display:grid;grid-template-columns:repeat(var(--ny,10),1fr);gap:2px}
+.strip b{height:18px;border-radius:3px;background:#f1ebe3;display:block;position:relative}
+.strip b.g{background:var(--gold)} .strip b.s{background:var(--silver)} .strip b.z{background:var(--bronze)}
+.yrs{display:grid;grid-template-columns:repeat(var(--ny,10),1fr);gap:2px;font-size:10px;color:var(--ink-3);text-align:center}
+.detail{grid-column:1/-1;display:none;padding:4px 0 6px 46px;font-size:13.5px;color:var(--ink-2)}
+.row.open .detail{display:block}
+.detail span{display:inline-block;margin:3px 10px 3px 0;padding:3px 8px;border-radius:6px;background:#f6f2ec}
+.more{display:block;margin:12px auto 0;border:0;background:none;color:var(--clay);font:inherit;font-weight:600;cursor:pointer}
+/* timeline grid */
+.tl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table.grid{border-collapse:separate;border-spacing:0;width:100%}
+.grid th,.grid td{padding:8px 6px;border-top:1px solid var(--line);font-size:12.5px;vertical-align:top}
+.grid thead th{border-top:0;font-family:var(--serif);font-size:15px;color:var(--ink-2);font-weight:600;text-align:left}
+.grid tbody th{text-align:left;white-space:nowrap;font-size:13px;position:sticky;left:0;background:var(--card);padding-left:14px;z-index:1}
+.grid td div{border-radius:6px;padding:4px 6px;line-height:1.25;transition:background .12s,color .12s}
+.grid td div+div{margin-top:3px}
+.grid td div.hl{background:var(--clay);color:#fff}
+.grid td div.streak{background:#f7eccb;color:#6b520a;border-radius:999px;white-space:nowrap;padding:2px 6px!important}
+.grid td div.streak::after{content:" \21BB";font-size:11px;color:#a8860f}
+.grid td.empty{color:var(--ink-3);text-align:center}
+table.grid{min-width:720px;table-layout:fixed}
+.grid thead th{text-align:center!important;vertical-align:bottom;padding:12px 6px 10px;font-family:var(--sans)!important}
+.grid thead th .gi{display:block;height:28px;margin-bottom:6px}.grid thead th .gi svg{height:28px;width:auto}
+.grid thead th b{display:block;font-size:12.5px;color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.grid thead th small{display:block;font-size:12px;color:var(--ink-3);font-weight:500}
+.grid thead th.yh{width:70px}
+.grid tbody th.yr{font-family:var(--serif);font-size:17px;color:var(--ink-2);text-align:left;vertical-align:top;padding-top:10px}
+.grid td{text-align:center}
+.grid td div{display:table;margin:0 auto;padding:2px 7px!important}
+.grid td div+div{margin-top:1px}
+.grid td{padding:7px 4px!important}
+.grid tbody tr:nth-child(odd) td,.grid tbody tr:nth-child(odd) th.yr{background:#fcfaf7}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--ink-2);margin:-4px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend .lg2{color:var(--ink-3)}
+.archhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+#q{font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:10px;min-width:240px;background:var(--card)}
+#q:focus{outline:2px solid var(--clay);outline-offset:1px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.tile{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font:inherit;text-align:left;color:var(--ink)}
+.tile:hover{border-color:var(--clay)}
+.tile .tn{font-weight:500}
+.tile .tv{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.tile .tv small{font-weight:400;color:var(--ink-3)}
+.tile.champ .tn::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:7px;vertical-align:1px}
+.tiles .none{color:var(--ink-3);padding:10px 2px}
+.ov{position:fixed;inset:0;background:rgba(20,30,25,.45);display:grid;place-items:center;z-index:20;padding:16px}
+.ov[hidden]{display:none}
+.pf{background:var(--bg);border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.pf .ph{background:var(--green);color:#fff;padding:20px 22px;position:relative}
+.pf .ph h3{font-family:var(--serif);font-size:28px;margin:0}
+.pf .ph p{margin:4px 0 0;color:#cfe0d7;font-size:13.5px}
+.pf .x{position:absolute;top:12px;right:14px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.pf .pb{padding:18px 22px 22px}
+.pf .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.pf .kp div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.pf .kp b{display:block;font-family:var(--serif);font-size:24px}
+.pf .kp span{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.pf h4{margin:14px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--clay)}
+.pf .cl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center;font-size:14px}
+.pf .cl .ic svg{height:20px;width:auto;display:block}
+.pf .yl{font-size:13.5px;color:var(--ink-2)}
+.pf .yl div{display:flex;gap:10px;padding:5px 0;border-top:1px solid var(--line)}
+.pf .yl b{font-family:var(--serif);width:42px;color:var(--ink)}
+@media (max-width:520px){.pf .kp{grid-template-columns:repeat(2,1fr)}}
+.note{color:var(--ink-3);font-size:12.5px;margin-top:10px}
+.tip{position:fixed;pointer-events:none;background:var(--green);color:#fff;font-size:12.5px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9;max-width:240px}
+footer{color:var(--ink-3);font-size:12.5px;padding:34px 0 40px}
+@media (max-width:760px){
+  .row{grid-template-columns:26px 1fr 96px;row-gap:4px}
+  .row .ptcell{display:none}
+  .row .stripcell{grid-column:2/-1}
+  .row.head .stripcell,.row.head .ptcell{display:none}
+  .podium{gap:8px}.pod .nm{font-size:16px}
+}
+</style>
+</head>
+<body>
+<section class="now"><div class="wrap">
+  <div class="eyebrow">Tennis &#183; Vereinsmeisterschaften</div>
+  <h2 id="nowh">Unsere Vereinsmeister</h2>
+  <div class="champs" id="champs"></div>
+</div></section>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Die Geschichte unserer Meister</div>
+  <h1>Hall of Fame<br><span id="h1y">2017 &#8211; 2026</span></h1>
+  <p id="lead"></p>
+  <div class="period" id="period"><button data-p="all" aria-pressed="true">Alle Jahre seit 2007</button><button data-p="10" aria-pressed="false">Letzte 10 Jahre</button><button data-p="5" aria-pressed="false">Letzte 5 Jahre</button></div>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h2 id="podh">Die Besten des Jahrzehnts</h2>
+  <p class="sub">Gesamtwertung &#252;ber alle Wettbewerbe &#183; Platz 1 = 3 Punkte, Platz 2 = 2, Platz 3 = 1</p>
+  <div class="podium" id="podium"></div>
+</section>
+
+<section>
+  <h2>Auszeichnungen</h2>
+  <p class="sub">Klick auf eine Karte zeigt die Spur in der Meister-Zeitleiste.</p>
+  <div class="awards" id="awards"></div>
+</section>
+
+<section>
+  <h2>Bestenliste</h2>
+  <p class="sub">Klick auf einen Namen zeigt alle Platzierungen. Die Leiste rechts zeigt das beste Ergebnis je Jahr.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="legend"><span><i style="background:var(--gold)"></i>Gold = 1. Platz</span><span><i style="background:var(--silver)"></i>Silber = 2. Platz</span><span><i style="background:var(--bronze)"></i>Bronze = 3. Platz</span><span class="lg2">Farbleiste: bestes Ergebnis je Jahr</span></div>
+  <div class="board" id="board"></div>
+  <button class="more" id="more"></button>
+</section>
+
+<section id="tlsec">
+  <h2>Meister-Zeitleiste</h2>
+  <p class="sub"><span id="tlsince">Alle Vereinsmeister seit 2017.</span> Fahr mit der Maus &#252;ber einen Namen, um alle Titel dieser Person zu sehen. Gold hinterlegt mit &#8635; = Titel verteidigt.</p>
+  <div class="tl"><table class="grid" id="grid"></table></div>
+</section>
+<section id="arch">
+  <div class="archhead"><div><h2>Spielerarchiv</h2>
+  <p class="sub">Alle Jahre und Wettbewerbe seit 2007 &#183; Titel / Podestpl&#228;tze. Klick auf einen Namen zeigt die pers&#246;nliche Bilanz.</p></div>
+  <input type="search" id="q" placeholder="Name suchen &#8230;" aria-label="Name suchen"></div>
+  <div class="tiles" id="tiles"></div>
+</section>
+</main>
+<div class="ov" id="ov" hidden><div class="pf" role="dialog" aria-modal="true" id="pf"></div></div>
+<div class="wrap"><footer>Quelle: Vereinsmeister-Historie, Platzierungen 1&#8211;3 je Wettbewerb. Mixed seit 2025, Familien-Doppel seit 2026. F&#252;r 2008&#8211;2012 sind nicht alle Wettbewerbe erfasst.</footer></div>
+<div class="tip" id="tip"></div>
+
+<script>
+const RAW = [[2007, "HD", "Peter Blank", 1], [2007, "HE", "Peter Blank", 1], [2007, "DD", "Karin De\u00df", 3], [2007, "HE", "Erich Distler", 2], [2007, "DD", "Rosmarie Gro\u00dfhauser", 2], [2007, "HD", "Ludwig Haas", 3], [2007, "HD", "Franz Hollweck", 1], [2007, "DD", "Marianne Hollweck", 1], [2007, "HD", "Josef Klebl", 2], [2007, "DD", "Resi Mederer", 1], [2007, "DE", "Resi Mederer", 2], [2007, "HE", "Karl Schmid", 3], [2007, "HD", "Hans Schneider", 3], [2007, "DD", "Heidi Walter", 2], [2007, "HD", "Torsten Walter", 2], [2007, "DD", "Betty Wenisch", 3], [2007, "DE", "Betty Wenisch", 1], [2008, "HD", "Peter Blank", 1], [2008, "HE", "Peter Blank", 2], [2008, "DD", "Karin De\u00df", 1], [2008, "DD", "Rosmarie Gro\u00dfhauser", 3], [2008, "HD", "Albert Holland", 2], [2008, "DD", "Marianne Hollweck", 3], [2008, "DD", "Resi Mederer", 1], [2008, "HD", "Hans Schneider", 1], [2008, "DD", "Irmgard Schneider", 2], [2008, "HD", "Heiner Summersamer", 2], [2008, "HE", "Stefan Summersamer", 1], [2008, "DD", "Heidi Walter", 2], [2009, "HE", "Peter Blank", 2], [2009, "DD", "Karin De\u00df", 3], [2009, "HD", "Erich Distler", 2], [2009, "HE", "Erich Distler", 3], [2009, "HD", "Ludwig Haas", 3], [2009, "DD", "Marianne Hollweck", 2], [2009, "DD", "Resi Mederer", 1], [2009, "DD", "Berta Schmid", 2], [2009, "HD", "Karl Schmid", 1], [2009, "HE", "Karl Schmid", 3], [2009, "HD", "Hans Schneider", 3], [2009, "DD", "Irmgard Schneider", 3], [2009, "HD", "Heiner Summersamer", 1], [2009, "DD", "Kathi Summersamer", 1], [2009, "HE", "Stefan Summersamer", 1], [2009, "HD", "Helmut Weinisch", 2], [2010, "HE", "Peter Blank", 1], [2010, "HE", "Florian Schneider", 3], [2010, "HE", "Stefan Summersamer", 2], [2011, "HE", "Peter Blank", 2], [2011, "HE", "Ludwig Haas", 3], [2011, "HE", "Karl Schmid", 1], [2012, "HD", "Peter Blank", 2], [2012, "HD", "Erich Distler", 1], [2012, "HD", "Ludwig Haas", 3], [2012, "HD", "Josef Klebl", 2], [2012, "HD", "Florian Nunner", 3], [2012, "HD", "Heiner Summersamer", 1], [2013, "DD", "Petra Auhuber", 1], [2013, "DE", "Petra Auhuber", 2], [2013, "HD", "Peter Blank", 1], [2013, "HE", "Peter Blank", 1], [2013, "DD", "Claudia Burger", 3], [2013, "DE", "Claudia Burger", 3], [2013, "HD", "Erich Distler", 2], [2013, "HE", "Erich Distler", 2], [2013, "HD", "Ludwig Haas", 2], [2013, "DD", "Christa Kleebauer", 2], [2013, "DE", "Christa Kleebauer", 1], [2013, "HD", "Rainer Kleebauer", 1], [2013, "DD", "Nadine Meier", 1], [2013, "HD", "Karl Schmid", 3], [2013, "DD", "Sabine Schmid", 2], [2013, "HE", "Florian Schneider", 3], [2013, "HD", "Hans Schneider", 3], [2013, "DD", "Kathi Summersamer", 3], [2014, "DD", "Petra Auhuber", 1], [2014, "DE", "Petra Auhuber", 2], [2014, "DD", "Karin Bittner", 2], [2014, "HD", "Peter Blank", 1], [2014, "DD", "Karin De\u00df", 2], [2014, "HD", "Erich Distler", 3], [2014, "HE", "Erich Distler", 2], [2014, "HE", "Ludwig Haas", 1], [2014, "DD", "Waltraud Haas", 1], [2014, "DD", "Christa Kleebauer", 3], [2014, "DE", "Christa Kleebauer", 1], [2014, "HD", "Andreas Oettl", 3], [2014, "DE", "Tanja Oettl", 3], [2014, "HD", "Karl Schmid", 2], [2014, "HE", "Karl Schmid", 3], [2014, "DD", "Sabine Schmid", 3], [2014, "HD", "Hans Schneider", 2], [2014, "HD", "Heiner Summersamer", 1], [2015, "DD", "Petra Auhuber", 2], [2015, "DE", "Petra Auhuber", 1], [2015, "DD", "Karin Bittner", 3], [2015, "HE", "Peter Blank", 3], [2015, "HE", "Erich Distler", 2], [2015, "DD", "Waltraud Haas", 1], [2015, "DD", "Christa Kleebauer", 1], [2015, "DE", "Christa Kleebauer", 2], [2015, "HD", "Rainer Kleebauer", 3], [2015, "DD", "Katrin Kraft", 3], [2015, "HD", "Volker Kraft", 2], [2015, "HE", "Volker Kraft", 1], [2015, "HD", "Andreas Oettl", 1], [2015, "DE", "Tanja Oettl", 3], [2015, "HD", "Karl Schmid", 2], [2015, "HD", "Hans Schneider", 3], [2015, "DD", "Irmgard Schneider", 2], [2015, "HD", "Heiner Summersamer", 1], [2016, "DD", "Petra Auhuber", 1], [2016, "DE", "Petra Auhuber", 1], [2016, "HD", "Peter Blank", 1], [2016, "DD", "Claudia Burger", 2], [2016, "HD", "Erich Distler", 2], [2016, "HE", "Erich Distler", 2], [2016, "DD", "Waltraud Haas", 1], [2016, "DE", "Katrin Kraft", 3], [2016, "HE", "Volker Kraft", 1], [2016, "DD", "Nadine Meier", 3], [2016, "HD", "Thomas Meier", 1], [2016, "HE", "Thomas Meier", 3], [2016, "DD", "Tanja Oettl", 3], [2016, "DE", "Tanja Oettl", 2], [2016, "HD", "Karl Schmid", 3], [2016, "DD", "Sabine Schmid", 2], [2016, "HD", "Heiner Summersamer", 3], [2016, "HD", "Andreas Wittmann", 2], [2017, "DD", "Petra Auhuber", 3], [2017, "DE", "Petra Auhuber", 1], [2017, "DD", "Claudia Burger", 1], [2017, "HD", "Erich Distler", 2], [2017, "HD", "Ludwig Haas", 3], [2017, "HD", "Josef Klebl", 1], [2017, "DD", "Katrin Kraft", 2], [2017, "DE", "Katrin Kraft", 3], [2017, "HD", "Volker Kraft", 1], [2017, "HE", "Volker Kraft", 1], [2017, "HD", "Thomas Meier", 3], [2017, "HE", "Andreas Oettl", 2], [2017, "DD", "Tanja Oettl", 1], [2017, "DE", "Tanja Oettl", 2], [2017, "DD", "Sabine Schmid", 3], [2017, "HD", "Hans Schneider", 2], [2017, "DD", "Andrea Seidl", 2], [2017, "HE", "Andreas Wittmann", 3], [2018, "DE", "Petra Auhuber", 2], [2018, "DD", "Karin Bittner", 2], [2018, "DD", "Waltraud Haas", 3], [2018, "DD", "Christa Kleebauer", 1], [2018, "HD", "Rainer Kleebauer", 2], [2018, "DE", "Nadine Meier", 3], [2018, "HD", "Thomas Meier", 1], [2018, "HE", "Thomas Meier", 2], [2018, "HD", "Andreas Oettl", 1], [2018, "HE", "Andreas Oettl", 1], [2018, "DD", "Tanja Oettl", 3], [2018, "DE", "Tanja Oettl", 1], [2018, "DD", "Sabine Schmid", 1], [2018, "HD", "Heiner Summersamer", 2], [2018, "HE", "Andreas Wittmann", 3], [2018, "DD", "Katrin Wittmann", 2], [2019, "DD", "Petra Auhuber", 1], [2019, "HE", "Peter Blank", 3], [2019, "DD", "Claudia Burger", 2], [2019, "HD", "Sanchez Garcia", 1], [2019, "HD", "Josef Klebl", 1], [2019, "DE", "Christa Kleebauer", 2], [2019, "DE", "Katrin Kraft", 3], [2019, "HE", "Volker Kraft", 1], [2019, "DD", "Nadine Meier", 3], [2019, "HE", "Thomas Meier", 2], [2019, "DE", "Tanja Oettl", 1], [2019, "HD", "Karl Schmid", 3], [2019, "DD", "Sabine Schmid", 3], [2019, "HD", "Werner Schmid", 2], [2019, "DD", "Andrea Seidl", 1], [2019, "DD", "Petra Strobl", 2], [2019, "HD", "Heiner Summersamer", 3], [2019, "HD", "Lars Zilch", 2], [2020, "DD", "Petra Auhuber", 2], [2020, "DE", "Petra Auhuber", 1], [2020, "DD", "Karin Bittner", 3], [2020, "HD", "Peter Blank", 2], [2020, "HD", "Bernhard Gimpl", 1], [2020, "HD", "G\u00fcnther Klebl", 3], [2020, "DD", "Christa Kleebauer", 1], [2020, "DD", "Lisa Kleebauer", 1], [2020, "DE", "Katrin Kraft", 2], [2020, "HD", "Volker Kraft", 1], [2020, "HE", "Volker Kraft", 1], [2020, "DD", "Manuela Meier", 2], [2020, "HE", "Thomas Meier", 2], [2020, "HD", "Florian Nunner", 2], [2020, "DE", "Tanja Oettl", 3], [2020, "HD", "Andreas Wittmann", 3], [2020, "HE", "Andreas Wittmann", 3], [2020, "DD", "Karen Zilch", 3], [2021, "DD", "Petra Auhuber", 3], [2021, "DE", "Petra Auhuber", 1], [2021, "HD", "J\u00fcrgen Bittner", 1], [2021, "DD", "Karin Bittner", 1], [2021, "HD", "Sanchez Garcia", 3], [2021, "DD", "Katrin Kraft", 1], [2021, "DE", "Katrin Kraft", 3], [2021, "HD", "Volker Kraft", 1], [2021, "HE", "Volker Kraft", 1], [2021, "HE", "Martin Krau\u00df", 3], [2021, "HD", "Martin Krau\u00df", 3], [2021, "HE", "Bernhard Lehmeier", 2], [2021, "HD", "Thomas Meier", 2], [2021, "DD", "Tanja Oettl", 2], [2021, "DE", "Tanja Oettl", 2], [2021, "DD", "Andrea Seidl", 2], [2021, "HD", "Heiner Summersamer", 2], [2021, "DD", "Karen Zilch", 3], [2022, "DD", "Petra Auhuber", 3], [2022, "DE", "Petra Auhuber", 3], [2022, "HD", "Matthias Blank", 1], [2022, "DD", "Waltraud Haas", 1], [2022, "HD", "G\u00fcnther Klebl", 3], [2022, "HE", "Volker Kraft", 1], [2022, "HE", "Martin Krau\u00df", 3], [2022, "DD", "Brigitte Meier", 3], [2022, "HD", "Ludwig Meier", 3], [2022, "DE", "Nadine Meier", 2], [2022, "HD", "Thomas Meier", 1], [2022, "HD", "Andreas Oettl", 2], [2022, "HE", "Andreas Oettl", 2], [2022, "DD", "Tanja Oettl", 1], [2022, "DE", "Tanja Oettl", 1], [2022, "HD", "Bernd Schimek", 2], [2022, "DD", "Andrea Seidl", 2], [2022, "DD", "Karen Zilch", 2], [2023, "DD", "Petra Auhuber", 3], [2023, "HD", "Matthias Blank", 2], [2023, "DE", "Linda Burger", 3], [2023, "HD", "Sanchez Garcia", 2], [2023, "HD", "Josef Klebl", 3], [2023, "DD", "Silke Klebl", 1], [2023, "HD", "Julian Kraft", 1], [2023, "HE", "Volker Kraft", 3], [2023, "HD", "Volker Kraft", 3], [2023, "HE", "Bernhard Lehmeier", 1], [2023, "DD", "Manuela Meier", 2], [2023, "DD", "Madlen Oettl", 1], [2023, "DE", "Tanja Oettl", 1], [2023, "HE", "Andreas Wittmann", 2], [2023, "HD", "Andreas Wittmann", 1], [2023, "DD", "Katrin Wittmann", 3], [2023, "DE", "Paula Zilch", 2], [2023, "DD", "Paula Zilch", 2], [2024, "DE", "Petra Auhuber", 1], [2024, "DE", "Silke Klebl", 2], [2024, "DD", "Christa Kleebauer", 2], [2024, "DD", "Katrin Kraft", 3], [2024, "DD", "Nadine Meier", 1], [2024, "DD", "Tanja Oettl", 1], [2024, "DD", "Margit Reim", 3], [2024, "DD", "Katrin Wittmann", 2], [2024, "HE", "Bernhard Gimpl", 3], [2024, "HD", "Andreas Hierl", 1], [2024, "HD", "G\u00fcnther Klebl", 1], [2024, "HE", "Julian Kraft", 2], [2024, "HD", "Volker Kraft", 2], [2024, "HE", "Bernhard Lehmeier", 1], [2024, "HD", "Bernhard Lehmeier", 3], [2024, "HD", "Erwin Reim", 2], [2024, "HD", "Heiner Summersamer", 3], [2025, "DE", "Paula Zilch", 1], [2025, "DE", "Christa Kleebauer", 2], [2025, "DE", "Claudia Burger", 3], [2025, "DD", "Linda Burger", 1], [2025, "DD", "Manuela Meier", 1], [2025, "DD", "Karen Zilch", 2], [2025, "DD", "Christa Kleebauer", 2], [2025, "DD", "Paula Zilch", 3], [2025, "HE", "Bernhard Lehmeier", 1], [2025, "HE", "Julian Kraft", 2], [2025, "HE", "Volker Kraft", 3], [2025, "HD", "Andreas Nunner", 1], [2025, "HD", "Bernhard Lehmeier", 1], [2025, "HD", "Erich Distler", 2], [2025, "HD", "G\u00fcnther Klebl", 2], [2025, "HD", "Volker Kraft", 3], [2025, "HD", "Johannes Meier", 3], [2025, "DD", "Manuela Klebl", 3], [2025, "MX", "Karen Zilch", 1], [2025, "MX", "G\u00fcnther Klebl", 1], [2025, "MX", "Sabine Schmid", 2], [2025, "MX", "Thomas Meier", 2], [2026, "MX", "Christa Kleebauer", 1], [2026, "MX", "Thomas Meier", 1], [2026, "MX", "Claudia Burger", 2], [2026, "MX", "Andreas Hierl", 2], [2026, "MX", "Tanja Oettl", 3], [2026, "MX", "Werner Schmid", 3], [2026, "DD", "Linda Burger", 1], [2026, "DD", "Antonia Wittmann", 1], [2026, "DD", "Christa Kleebauer", 2], [2026, "DD", "Nadine Meier", 2], [2026, "DD", "Paula Zilch", 3], [2026, "DD", "Katrin Lutter", 3], [2026, "HD", "Bernhard Lehmeier", 1], [2026, "HD", "Anton Gimpl", 1], [2026, "HD", "Christian Holland", 2], [2026, "HD", "G\u00fcnther Klebl", 2], [2026, "HD", "Thomas Meier", 3], [2026, "HD", "Erich Distler", 3], [2026, "DE", "Paula Zilch", 1], [2026, "DE", "Tanja Oettl", 2], [2026, "DE", "Katrin Kraft", 3], [2026, "HE", "Volker Kraft", 1], [2026, "HE", "Martin Krau\u00df", 2], [2026, "HE", "Bernhard Lehmeier", 3], [2025, "MX", "Nadine Meier", 3], [2025, "MX", "Werner Schmid", 3], [2026, "FD", "Silke Klebl", 1], [2026, "FD", "G\u00fcnther Klebl", 1], [2026, "FD", "Tanja Oettl", 2], [2026, "FD", "Andreas Oettl", 2], [2026, "FD", "Nadine Meier", 3], [2026, "FD", "Thomas Meier", 3]];
+const COMP = {HE:"Herren Einzel",HD:"Herren Doppel",DE:"Damen Einzel",DD:"Damen Doppel",MX:"Mixed",FD:"Familien-Doppel"};
+const ORDER = ["HE","HD","DE","DD","MX","FD"];
+const PTS = {1:3,2:2,3:1};
+const LAST = Math.max(...RAW.map(r=>r[0])), FIRST_ALL = Math.min(...RAW.map(r=>r[0]));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let DATA, YEARS, ALL, period="all", cur="ALL", showAll=false;
+
+function stats(rows){
+  const m = new Map();
+  for(const [y,c,n,p] of rows){
+    if(!m.has(n)) m.set(n,{name:n,g:0,s:0,b:0,pts:0,comps:new Set(),titleComps:new Set(),years:{},res:[],first:y});
+    const o=m.get(n);
+    if(p===1)o.g++; else if(p===2)o.s++; else o.b++;
+    o.pts+=PTS[p]; o.comps.add(c); if(p===1)o.titleComps.add(c);
+    o.years[y]=Math.min(o.years[y]||9,p); o.res.push([y,c,p]); o.first=Math.min(o.first,y);
+  }
+  return [...m.values()].sort((a,b)=>b.pts-a.pts||b.g-a.g||b.s-a.s||a.name.localeCompare(b.name));
+}
+const compsTxt = set => [...set].map(c=>COMP[c]).join(", ");
+
+function renderAll(){
+  const from = period==="10" ? LAST-9 : period==="5" ? LAST-4 : FIRST_ALL;
+  DATA = RAW.filter(r=>r[0]>=from);
+  YEARS=[]; for(let y=from;y<=LAST;y++) YEARS.push(y);
+  ALL = stats(DATA);
+  const n = YEARS.length;
+  $("h1y").textContent = `${from} \u2013 ${LAST}`;
+  $("lead").textContent = period==="10"
+    ? "Zehn Jahre Vereinsmeisterschaften: Champions, Serien, Allrounder und die Namen, die jedes Jahr ganz vorne mitspielen."
+    : period==="5" ? "Die letzten f\u00fcnf Jahre: Wer hat gerade die Nase vorn?"
+    : `Die ewige Bestenliste: alle Vereinsmeisterschaften seit ${from} \u2013 Legenden von damals und Champions von heute.`;
+  $("podh").textContent = period==="10" ? "Die Besten des Jahrzehnts" : period==="5" ? "Die Besten der letzten 5 Jahre" : "Die ewige Bestenliste";
+  $("tlsince").textContent = `Alle Vereinsmeister seit ${from}.`;
+  $("stats").innerHTML = [[n,"Jahre"],[ORDER.length,"Wettbewerbe"],[ALL.length,"Namen auf dem Podest"],[DATA.length,"Podestpl\u00e4tze"]]
+    .map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+  document.documentElement.style.setProperty("--ny", n);
+  renderPodium(); renderAwards(); showAll=false; renderBoard(); renderGrid();
+}
+
+function renderPodium(){
+  const medal = ["var(--gold)","var(--silver)","var(--bronze)"], top3 = ALL.slice(0,3);
+  $("podium").innerHTML = [1,0,2].map(i=>{const o=top3[i];return `<div class="pod p${i+1}">
+    <div class="rank" style="background:${medal[i]}">${i+1}</div>
+    <div class="nm">${esc(o.name)}</div>
+    <div class="meta">${o.g} Titel \u00b7 ${o.res.length}\u00d7 Podest</div>
+    <div class="block"><div>${o.pts}<small>Punkte</small></div></div></div>`}).join("");
+}
+
+function longestStreak(){
+  let best=null;
+  for(const c of ORDER){
+    const w={}; DATA.filter(r=>r[1]===c&&r[3]===1).forEach(r=>(w[r[2]]=w[r[2]]||[]).push(r[0]));
+    for(const [nm,ys] of Object.entries(w)){ys.sort((a,b)=>a-b);let run=1;
+      for(let i=1;i<=ys.length;i++){ if(ys[i]===ys[i-1]+1) run++; else {
+        if(!best||run>best.run) best={name:nm,run,c,from:ys[i-1]-run+1,to:ys[i-1]}; run=1; } } }
+  }
+  return best;
+}
+function renderAwards(){
+  const A=[], span=YEARS.length;
+  const rek=[...ALL].sort((a,b)=>b.g-a.g||b.pts-a.pts)[0];
+  A.push({ic:"\u{1f3c6}",t:"Rekordmeister",n:rek.name,d:`${rek.g} Vereinsmeistertitel in ${span} Jahren \u2013 mehr als alle anderen.`});
+  const st=longestStreak();
+  A.push({ic:"\u{1f525}",t:"L\u00e4ngste Serie",n:st.name,d:`${st.run} Titel in Folge im ${COMP[st.c]} (${st.from}\u2013${st.to}).`});
+  const allr=[...ALL].sort((a,b)=>b.comps.size-a.comps.size||b.pts-a.pts)[0];
+  A.push({ic:"\u{1f3be}",t:"Allrounder",n:allr.name,d:`Auf dem Podest in ${allr.comps.size} verschiedenen Wettbewerben: ${compsTxt(allr.comps)}.`});
+  const multi=[...ALL].sort((a,b)=>b.titleComps.size-a.titleComps.size||b.g-a.g)[0];
+  A.push({ic:"\u2b50",t:"Titel \u00fcberall",n:multi.name,d:`Meister in ${multi.titleComps.size} Wettbewerben: ${compsTxt(multi.titleComps)}.`});
+  const unv0=[...ALL].filter(o=>o.g===0).sort((a,b)=>b.res.length-a.res.length||b.pts-a.pts)[0];
+  const ewig0=[...ALL].filter(o=>o.g<=1).sort((a,b)=>b.res.length-a.res.length)[0];
+  const pick = ewig0.g===1 && ewig0.res.length>=8 ? ewig0 : unv0;
+  const dauer=[...ALL].filter(o=>o!==pick).map(o=>({o,sp:Math.max(...o.res.map(r=>r[0]))-o.first})).sort((a,b)=>b.sp-a.sp||b.o.pts-a.o.pts)[0];
+  if(period==="all") A.push({ic:"\u23f3",t:"Dauerbrenner",n:dauer.o.name,d:`Vom ersten bis zum letzten Podest ${dauer.sp} Jahre (${dauer.o.first}\u2013${dauer.o.first+dauer.sp}), ${dauer.o.res.length}\u00d7 auf dem Treppchen.`});
+  const firstEver={};RAW.forEach(r=>firstEver[r[2]]=Math.min(firstEver[r[2]]||9999,r[0]));
+  const nw=ALL.filter(o=>firstEver[o.name]>=LAST-3).sort((a,b)=>b.pts-a.pts||b.g-a.g)[0];
+  if(nw) A.push({ic:"\u{1f680}",t:"Newcomer",n:nw.name,d:`Erstes Podest ${nw.first}, seitdem schon ${nw.g} Titel und ${nw.res.length} Podestpl\u00e4tze.`});
+  A.push({ic:"\u{1f948}",t:pick.g?"Der ewige Zweite":"Immer knapp dran",n:pick.name,
+    d:pick.g?`${pick.res.length}\u00d7 auf dem Podest, aber nur ein einziger Titel.`:`${pick.res.length}\u00d7 auf dem Podest \u2013 der Titel fehlt noch. Vielleicht ${LAST+1}?`});
+  const up=ALL.map(o=>{let r=0,e=0;for(const[y,,p]of o.res){if(y>=LAST-2)r+=PTS[p];else if(y>=LAST-5)e+=PTS[p];}return{o,delta:r-e,r};})
+    .sort((a,b)=>b.delta-a.delta||b.r-a.r)[0];
+  A.push({ic:"\u{1f4c8}",t:"Aufsteiger",n:up.o.name,d:`${up.r} Punkte in den letzten drei Jahren (${LAST-2}\u2013${LAST}) \u2013 die st\u00e4rkste Formkurve im Verein.`});
+  $("awards").innerHTML=A.map(a=>`<div class="aw" data-name="${esc(a.n)}"><div class="ic">${a.ic}</div><div class="t">${a.t}</div><div class="n">${esc(a.n)}</div><div class="d">${esc(a.d)}</div></div>`).join("");
+}
+
+$("tabs").innerHTML=[["ALL","Alle Wettbewerbe"],...ORDER.map(c=>[c,COMP[c]])].map(([k,l])=>`<button class="tab" data-k="${k}" aria-pressed="${k==="ALL"}">${l}</button>`).join("");
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;cur=b.dataset.k;showAll=false;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed",t===b));renderBoard();};
+function renderBoard(){
+  const list = cur==="ALL"?ALL:stats(DATA.filter(r=>r[1]===cur));
+  const max=list[0].pts, n=showAll?list.length:Math.min(10,list.length);
+  const lab = y => YEARS.length>12 ? (y%5===0||y===YEARS[0]||y===LAST ? `'${String(y).slice(2)}` : "") : `'${String(y).slice(2)}`;
+  let rank=0,prev=null;
+  const head=`<div class="row head"><div></div><div>Name</div><div>Medaillen</div><div class="ptcell">Punkte</div><div class="stripcell"><div class="yrs">${YEARS.map(y=>`<span>${lab(y)}</span>`).join("")}</div></div></div>`;
+  $("board").innerHTML=head+list.slice(0,n).map((o,i)=>{
+    if(o.pts!==prev){rank=i+1;prev=o.pts;}
+    const strip=YEARS.map(y=>{const p=o.years[y];const cls=p===1?"g":p===2?"s":p===3?"z":"";
+      const tipTxt=p?`${y}: ${o.res.filter(r=>r[0]===y).map(r=>`Platz ${r[2]} ${COMP[r[1]]}`).join(", ")}`:`${y}: \u2013`;
+      return `<b class="${cls}" data-tip="${esc(tipTxt)}"></b>`}).join("");
+    const det=[...o.res].sort((a,b)=>b[0]-a[0]||a[2]-b[2]).map(([y,c,p])=>`<span>${y} \u00b7 ${COMP[c]} \u00b7 ${p===1?"\u{1f947}":p===2?"\u{1f948}":"\u{1f949}"}</span>`).join("");
+    const sub=cur==="ALL"?`${o.comps.size} Wettbewerb${o.comps.size>1?"e":""}`:`seit ${o.first}`;
+    return `<div class="row"><div class="rk">${rank}</div><div class="who">${esc(o.name)}<small>${sub}</small></div>
+      <div class="medals"><span><i style="background:var(--gold)"></i>${o.g}</span><span><i style="background:var(--silver)"></i>${o.s}</span><span><i style="background:var(--bronze)"></i>${o.b}</span></div>
+      <div class="ptcell"><div class="bar"><div style="width:${o.pts/max*100}%"></div></div><span>${o.pts}</span></div>
+      <div class="stripcell"><div class="strip">${strip}</div></div>
+      <div class="detail">${det}</div></div>`}).join("");
+  $("more").style.display=list.length>10?"block":"none";
+  $("more").textContent=showAll?"Weniger anzeigen":`Alle ${list.length} Namen anzeigen`;
+}
+$("more").onclick=()=>{showAll=!showAll;renderBoard();};
+$("board").onclick=e=>{const r=e.target.closest(".row:not(.head)");if(r)r.classList.toggle("open");};
+
+const HEAD={HE:["Herren","Einzel"],HD:["Herren","Doppel"],DE:["Damen","Einzel"],DD:["Damen","Doppel"],MX:["Mixed","Doppel"],FD:["Familien","Doppel"]};
+function renderGrid(){
+  const cols = ORDER.filter(c=>DATA.some(r=>r[1]===c));
+  let h=`<thead><tr><th class="yh"></th>${cols.map(c=>`<th><span class="gi">${iconSvg(c)}</span><b>${HEAD[c][0]}</b><small>${HEAD[c][1]}</small></th>`).join("")}</tr></thead><tbody>`;
+  for(const y of [...YEARS].reverse()){
+    h+=`<tr><th class="yr">${y}</th>`;
+    for(const c of cols){
+      const w=DATA.filter(r=>r[0]===y&&r[1]===c&&r[3]===1).map(r=>r[2]);
+      if(!w.length){h+=`<td class="empty">\u2013</td>`;continue;}
+      h+=`<td>${w.map(nm=>{const d=DATA.some(r=>r[0]===y-1&&r[1]===c&&r[3]===1&&r[2]===nm);
+        return `<div class="${d?"streak":""}" data-n="${esc(nm)}">${esc(nm)}</div>`}).join("")}</td>`;
+    }
+    h+=`</tr>`;
+  }
+  $("grid").innerHTML=h+"</tbody>";
+}
+function hl(name){document.querySelectorAll(".grid td div").forEach(d=>d.classList.toggle("hl",!!name&&d.dataset.n===name));}
+$("grid").addEventListener("mouseover",e=>{const d=e.target.closest("div[data-n]");hl(d?d.dataset.n:null);});
+$("grid").addEventListener("mouseleave",()=>hl(null));
+$("grid").addEventListener("click",e=>{const d=e.target.closest("div[data-n]");hl(d?d.dataset.n:null);});
+$("awards").onclick=e=>{const a=e.target.closest(".aw");if(!a)return;$("tlsec").scrollIntoView({behavior:"smooth"});setTimeout(()=>hl(a.dataset.name),50);};
+$("period").onclick=e=>{const b=e.target.closest("button");if(!b)return;period=b.dataset.p;
+  document.querySelectorAll("#period button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderAll();};
+
+const tip=$("tip");
+document.addEventListener("mousemove",e=>{const t=e.target.closest("[data-tip]");
+  if(!t){tip.style.opacity=0;return;} tip.textContent=t.dataset.tip;tip.style.opacity=1;
+  tip.style.left=Math.min(e.clientX+12,innerWidth-250)+"px";tip.style.top=(e.clientY+14)+"px";});
+const M="#1f5240", W="#c4552d";
+const man=(x,c,sc=1)=>`<g transform="translate(${x} ${30-30*sc}) scale(${sc})" fill="${c}"><circle cx="9" cy="5" r="4.2"/><rect x="3" y="11" width="12" height="11" rx="4"/><rect x="4.5" y="20" width="3.6" height="10" rx="1.6"/><rect x="9.9" y="20" width="3.6" height="10" rx="1.6"/></g>`;
+const woman=(x,c,sc=1)=>`<g transform="translate(${x} ${30-30*sc}) scale(${sc})" fill="${c}"><circle cx="9" cy="5" r="4.2"/><path d="M5.2 11h7.6l4.2 13H1z" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/><rect x="5.2" y="23" width="3" height="7" rx="1.4"/><rect x="9.8" y="23" width="3" height="7" rx="1.4"/></g>`;
+const ICON={HE:[man(0,M)],HD:[man(0,M),man(20,M)],DE:[woman(0,W)],DD:[woman(0,W),woman(20,W)],MX:[woman(0,W),man(20,M)],FD:[man(0,M),woman(20,W),`<path d="M13.5 12.5 L19.5 19.5 L26 12.5" fill="none" stroke="#7a6a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19.5" cy="19.5" r="2.4" fill="#7a6a5a"/>`]};
+const iconSvg=c=>{const w=c==="FD"?38:c.endsWith("E")?18:38;return `<svg viewBox="0 0 ${w} 30" aria-hidden="true">${ICON[c].join("")}</svg>`;};
+function renderCurrent(){
+  $("nowh").textContent = `Unsere Vereinsmeister ${LAST}`;
+  const nm = n => n.split(" ").slice(-1)[0];
+  $("champs").innerHTML = ORDER.filter(c=>RAW.some(r=>r[0]===LAST&&r[1]===c)).map(c=>{
+    const w = RAW.filter(r=>r[0]===LAST&&r[1]===c&&r[3]===1).map(r=>r[2]);
+    const ru = RAW.filter(r=>r[0]===LAST&&r[1]===c&&r[3]===2).map(r=>r[2]);
+    const badges = w.map(n=>{
+      const tit = RAW.filter(r=>r[1]===c&&r[3]===1&&r[2]===n&&r[0]<=LAST).length;
+      const def = RAW.some(r=>r[0]===LAST-1&&r[1]===c&&r[3]===1&&r[2]===n);
+      const first = w.length>1 ? n.split(" ")[0]+": " : "";
+      if(tit===1) return `<span class="bd">${esc(first)}Erster Titel</span>`;
+      return `<span class="bd gold">${esc(first)}${tit}. Titel${def?" \u00b7 verteidigt":""}</span>`;
+    }).join("");
+    return `<div class="ch"><div class="top"><div class="ico">${iconSvg(c)}</div><div class="c">${COMP[c]}</div></div>
+      <div class="w">${w.map(n=>`<span>${esc(n)}</span>`).join("")}</div>
+      <div class="badges">${badges}</div>
+      ${ru.length?`<div class="ru">Platz 2: ${ru.map(esc).join(" / ")}</div>`:""}</div>`;
+  }).join("");
+}
+// Spielerarchiv (immer alle Jahre)
+const ARCH = stats(RAW).sort((a,b)=>b.g-a.g||b.res.length-a.res.length||a.name.localeCompare(b.name));
+function renderTiles(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=ARCH.filter(o=>!q||o.name.toLowerCase().includes(q));
+  $("tiles").innerHTML=list.length?list.map(o=>`<button class="tile${o.g?" champ":""}" data-name="${esc(o.name)}"><span class="tn">${esc(o.name)}</span><span class="tv">${o.g} <small>/</small> ${o.res.length}</span></button>`).join(""):`<div class="none">Kein Name gefunden.</div>`;
+}
+$("q").addEventListener("input",renderTiles);
+$("tiles").onclick=e=>{const b=e.target.closest(".tile");if(b)openProfile(b.dataset.name);};
+function openProfile(name){
+  const o=ARCH.find(x=>x.name===name); if(!o) return;
+  const rank=stats(RAW).findIndex(x=>x.name===name)+1;
+  const last=Math.max(...o.res.map(r=>r[0]));
+  const comps=ORDER.filter(c=>o.comps.has(c)).map(c=>{const rs=o.res.filter(r=>r[1]===c);
+    const g=rs.filter(r=>r[2]===1).length,s=rs.filter(r=>r[2]===2).length,b=rs.filter(r=>r[2]===3).length;
+    return `<span class="ic">${iconSvg(c)}</span><span>${COMP[c]}</span><span class="medals"><span><i style="background:var(--gold)"></i>${g}</span><span><i style="background:var(--silver)"></i>${s}</span><span><i style="background:var(--bronze)"></i>${b}</span></span>`}).join("");
+  const yrs=[...new Set(o.res.map(r=>r[0]))].sort((a,b)=>b-a).map(y=>`<div><b>${y}</b><span>${o.res.filter(r=>r[0]===y).sort((a,b)=>a[2]-b[2]).map(r=>`${r[2]===1?"\u{1f947}":r[2]===2?"\u{1f948}":"\u{1f949}"} ${COMP[r[1]]}`).join(" \u00b7 ")}</span></div>`).join("");
+  $("pf").innerHTML=`<div class="ph"><button class="x" aria-label="Schlie\u00dfen">\u00d7</button><h3>${esc(o.name)}</h3>
+    <p>${o.first===last?`Podest ${o.first}`:`Auf dem Podest von ${o.first} bis ${last}`} \u00b7 Platz ${rank} der ewigen Bestenliste</p></div>
+    <div class="pb"><div class="kp"><div><b>${o.g}</b><span>Titel</span></div><div><b>${o.res.length}</b><span>Podest</span></div><div><b>${o.pts}</b><span>Punkte</span></div><div><b>${o.comps.size}</b><span>Wettbewerbe</span></div></div>
+    <h4>Je Wettbewerb</h4><div class="cl">${comps}</div>
+    <h4>Alle Platzierungen</h4><div class="yl">${yrs}</div></div>`;
+  $("ov").hidden=false;
+}
+$("ov").onclick=e=>{if(e.target.id==="ov"||e.target.closest(".x"))$("ov").hidden=true;};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("ov").hidden=true;});
+renderTiles();
+renderCurrent();
+renderAll();
+</script>
+
+</body>
+</html>
